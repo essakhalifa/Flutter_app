@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 void main() {
@@ -7,39 +8,53 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-//Declaring a function
-void doSomething(){
-  print("profile");
-}
+  void doSomething() {
+    print("Profile");
+  }
 
-     @override
-     Widget build(BuildContext context){
-       return MaterialApp(
-        home: Scaffold(
-          appBar:AppBar( 
-            leading: IconButton(
-              onPressed: doSomething, 
-              icon: const Icon(Icons.menu)), 
-              backgroundColor: Colors.blue,
-              title: const Text("Profile"),
-          ), //AppBar
-          body: Center(
-            child: Column(
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            onPressed: doSomething,
+            icon: const Icon(Icons.menu),
+          ),
+          backgroundColor: Colors.blue,
+          title: const Text("Ronaldo Profile"),
+        ),
+
+        body: Center(
+          child: Column(
             children: [
               const SizedBox(height: 20),
+
+              // Ronaldo's picture
               ClipOval(
                 child: Image.asset(
                   'assets/images/ronaldo.png',
-                  width: 200,
-                  height: 200,
+                  width: 180,
+                  height: 180,
                   fit: BoxFit.cover,
                 ),
               ),
+
               const SizedBox(height: 10),
+
+              // Name
               const Text(
-                "Kok Hao",
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30),
+                "Cristiano Ronaldo",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 28,
+                ),
               ),
+
+              const SizedBox(height: 8),
+
+              // Footballer badge
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,
@@ -47,95 +62,74 @@ void doSomething(){
                 ),
                 decoration: BoxDecoration(
                   color: Colors.grey,
-                  borderRadius: BorderRadius.circular(88.888),
+                  borderRadius: BorderRadius.circular(30),
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.school, size: 17, color: Colors.yellow),
+                    Icon(
+                      Icons.sports_soccer,
+                      size: 17,
+                      color: Colors.yellow,
+                    ),
                     SizedBox(width: 4),
                     Text(
-                      "Student",
+                      "Professional Footballer",
                       style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 40),
+
+              const SizedBox(height: 25),
+
+              // Short biography
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 25),
+                child: Text(
+                  "Cristiano Ronaldo is a Portuguese footballer "
+                  "known for his incredible skills, speed, and "
+                  "goal-scoring ability. He is one of the greatest "
+                  "football players in history.",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 16),
+                ),
+              ),
+
+              const SizedBox(height: 30),
+
+              // Information cards
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: const BoxDecoration(
                         color: Colors.yellowAccent,
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: const Column(
                         children: [
-                          Image.asset(
-                            'assets/images/Sanjay.png',
-                            width: 38,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("80%"),
-                          const SizedBox(height: 10),
-                          const Text("W Sanjay"),
+                          Icon(Icons.flag, size: 30),
+                          SizedBox(height: 10),
+                          Text("Portugal"),
+                          Text("Country"),
                         ],
                       ),
                     ),
+
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: const BoxDecoration(
-                        color: Colors.yellowAccent,
+                        color: Colors.purpleAccent,
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      child: const Column(
                         children: [
-                          Image.asset(
-                            'assets/images/Sanjay.png',
-                            width: 38,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("80%"),
-                          const SizedBox(height: 10),
-                          const Text("W Sanjay"),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      padding: EdgeInsets.all(16),
-                      decoration: BoxDecoration(color: Colors.purpleAccent),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            'assets/images/Sanjay.png',
-                            width: 50,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("80%"),
-                          const SizedBox(height: 10),
-                          const Text("W Sanjay"),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      padding: EdgeInsets.all(16),
-                      decoration: BoxDecoration(color: Colors.yellowAccent),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Image.asset(
-                            'assets/images/Sanjay.png',
-                            width: 50,
-                          ),
-                          const SizedBox(height: 10),
-                          const Text("80%"),
-                          const SizedBox(height: 10),
-                          const Text("W Sanjay"),
+                          Icon(Icons.sports_soccer, size: 30),
+                          SizedBox(height: 10),
+                          Text("Football"),
+                          Text("Sport"),
                         ],
                       ),
                     ),
